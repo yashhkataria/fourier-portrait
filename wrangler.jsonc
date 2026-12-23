@@ -6,6 +6,6 @@
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
   "assets": { "directory": "dist", "binding": "ASSETS", "run_worker_first": ["/api/*", "/p/*"] },
-  "d1_databases": [{ "binding": "DB", "database_name": "fourier-portrait", "database_id": "local" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "fourier-portrait", "database_id": "5acc6534-246a-489c-8c61-5df5b240d908" }],
   "ratelimits": [{ "name": "SHARES", "namespace_id": "1001", "simple": { "limit": 6, "period": 60 } }]
 }

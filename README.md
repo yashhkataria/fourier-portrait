@@ -2,6 +2,8 @@
 
 Upload a photo and get it back as a single equation. Watch N climb from 1 to 10,000 as a loop turns into a face, then share it with a link.
 
+**[Try it live](https://fourier-portrait.fourier-portrait.workers.dev)**
+
 ![A photo being uploaded and redrawn by one equation, first as N rises from 1 to 10,000, then by rotating circles](docs/demo.gif)
 
 - **Your photo stays with you.** Everything runs in your browser. Sharing saves only the equation.
@@ -69,7 +71,7 @@ What the free plan allows:
 
 - Around 8,000 saved portraits, at about 60 KB each in a [500 MB database](https://developers.cloudflare.com/d1/platform/limits/). When it is full, new shares fail but existing links keep working.
 - [100,000 requests a day](https://developers.cloudflare.com/workers/platform/limits/). Pages, images and models do not count towards it.
-- The app itself allows six shares a minute from one address.
+- The app limits each address to about six shares a minute. Cloudflare enforces this loosely, so short bursts can get through.
 
 ## How it works
 
