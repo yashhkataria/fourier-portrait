@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A portrait drawn by one equation</title>
+<meta name="description" content="Watch one equation draw this portrait, then make your own.">
+<meta property="og:title" content="A portrait drawn by one equation">
+<meta property="og:description" content="Watch one equation draw it, then make your own.">
+<!--preview-->
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')}catch(e){}if(!/^(light|dark)$/.test(document.documentElement.dataset.theme))document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'</script>
+</head>
+<body>
+<header><a href="/">Fourier portrait</a><button id="theme" class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18zM12 1.5a10.5 10.5 0 1 1 0 21 10.5 10.5 0 0 1 0-21zm0 1.7a8.8 8.8 0 1 0 0 17.6 8.8 8.8 0 0 0 0-17.6z"/></svg></button></header>
+<main>
+<section class="split">
+  <h1 id="title">One equation draws this portrait</h1>
+  <p id="intro">Every line comes from circles turning at different speeds. The more circles, the clearer the face. N sets how many.</p>
+  <div id="portrait" class="viewer"></div>
+  <div id="owner"></div>
+  <p class="invite">Want to build an image using maths? <a href="/#upload">Try this</a></p>
+</section>
+</main>
+<script type="module" src="/src/view.ts"></script>
+</body>
+</html>
