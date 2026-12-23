@@ -1,7 +1,8 @@
 node_modules
 dist
 .data
-.vercel
+.wrangler
 .env*
+.dev.vars*
 public/vendor
 .DS_Store

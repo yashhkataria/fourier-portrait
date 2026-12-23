@@ -93,8 +93,9 @@ export function encode(p: Portrait): Uint8Array {
   return out;
 }
 
-/** Reads the binary format. Throws on anything malformed, so it doubles as validation on the server. */
-export function decode(bytes: Uint8Array): Portrait {
+/** Reads the binary format. Throws on anything malformed, so it doubles as validation on the server.
+    `upTo` skips the harmonics above it. */
+export function decode(bytes: Uint8Array, upTo = MAX_N): Portrait {
   const d = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   if (bytes.length < HEAD || bytes[0] !== 70 || bytes[1] !== 80 || bytes[2] !== 50 || bytes[3] !== 0) throw new Error('Not a portrait');
   const n = d.getUint16(4, true), count = d.getUint16(6, true), tail = d.getFloat32(8, true);
@@ -109,7 +110,7 @@ export function decode(bytes: Uint8Array): Portrait {
     if (a >= SAMPLES || l > SAMPLES) throw new Error('Bad join');
     joins.push([a, l]);
   }
-  for (let b = 0; b < BLOCKS; b++) {
+  for (let b = 0; b * BLOCK < upTo; b++) {
     const scale = d.getFloat32(o, true), wide = b * BLOCK < WIDE; o += 4;
     num(scale * (wide ? 32767 : 127));
     const next = () => { const v = (wide ? d.getInt16(o, true) : d.getInt8(o)) * scale; o += wide ? 2 : 1; return v; };

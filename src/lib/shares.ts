@@ -19,13 +19,11 @@ export async function share(portrait: Uint8Array): Promise<string> {
   return id;
 }
 
-async function remove(id: string): Promise<boolean> {
-  let purged = true;
-  try { ({ purged } = await ask(`/api/portraits?id=${id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${keyFor(id)}` } })); }
-  catch (e) { if ((e as { status?: number }).status !== 404) throw e; }
+async function remove(id: string): Promise<void> {
+  try { await ask(`/api/portraits?id=${id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${keyFor(id)}` } }); }
+  catch (e) { if ((e as { status?: number }).status !== 404) throw e; }   // already gone is fine
   const { [id]: _, ...rest } = read();
   write(rest);
-  return purged;
 }
 
 /** A delete button that asks once more before it acts. */
@@ -41,7 +39,7 @@ export function deleteButton(host: HTMLElement, id: string, done: (message: stri
     yes.focus();
     yes.onclick = async () => {
       yes.disabled = true;
-      try { done(await remove(id) ? 'Deleted. The link no longer works.' : 'Deleted. Copies already opened by others can take up to a day to disappear.'); }
+      try { await remove(id); done('Deleted. The link no longer works.'); }
       catch (e) { idle(); host.append(' ' + (e as Error).message); }
     };
   };

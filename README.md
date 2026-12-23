@@ -36,7 +36,7 @@ npm install
 npm run dev
 ```
 
-Open the address it prints, usually <http://localhost:5173>. Sharing works locally too: portraits are saved in a `.data` folder instead of the cloud.
+Open the address it prints, usually <http://localhost:5173>. Sharing works locally too: portraits are saved in a `.data` folder instead of the database.
 
 | Command | What it does |
 | --- | --- |
@@ -44,21 +44,32 @@ Open the address it prints, usually <http://localhost:5173>. Sharing works local
 | `npm test` | Runs the tests |
 | `npm run build` | Checks the types and builds the site into `dist` |
 | `npm run preview` | Serves the built site |
+| `npm run deploy` | Puts the site online |
 
 To open the app on your phone, run `npm run build`, then `npm run preview -- --host`, and visit the network address it prints. Browsers only allow several CPU cores on secure addresses, so generating is slower that way than on the real site.
 
-## Put it on Vercel
+## Put it online
 
-1. In Vercel, choose **Add New → Project** and import this repository. The settings are already in `vercel.json`.
-2. In the project, open **Storage**, create a **Blob** store with **private** access, and connect it to the project.
-3. Redeploy, so the site picks up the storage.
+The site runs on [Cloudflare Workers](https://workers.cloudflare.com), and the free plan is enough. Create a Cloudflare account first, then:
 
-Every push to `main` then goes live by itself.
+```sh
+npx wrangler login
+npx wrangler d1 create fourier-portrait
+```
 
-Two things to know about the free plan:
+Put the `database_id` it prints into `wrangler.jsonc`, then:
 
-- It includes about 2,000 new shares a month. Going over does not cost money, but Vercel blocks the storage for 30 days, so shared links stop working. See [Blob pricing](https://vercel.com/docs/vercel-blob/usage-and-pricing).
-- The app allows 12 shares an hour from one address, counted separately by each server instance. For a firmer limit, add a rate limit rule for `/api/portraits` under **Firewall**.
+```sh
+npm run deploy
+```
+
+That builds the site, sets up the database and prints the public address. Run it again to publish changes.
+
+What the free plan allows:
+
+- Around 8,000 saved portraits, at about 60 KB each in a [500 MB database](https://developers.cloudflare.com/d1/platform/limits/). When it is full, new shares fail but existing links keep working.
+- [100,000 requests a day](https://developers.cloudflare.com/workers/platform/limits/). Pages, images and models do not count towards it.
+- The app itself allows six shares a minute from one address.
 
 ## How it works
 
@@ -74,14 +85,14 @@ The equation is the only thing that leaves steps 1 to 4, which run in a backgrou
 | --- | --- |
 | `src` | The two pages, the background worker and the drawing code |
 | `shared` | The equation, its file format and the link preview image |
-| `server`, `api` | Saving, reading and deleting portraits on Vercel |
+| `server`, `migrations` | Saving, reading and deleting portraits, and the database table |
 | `public/models` | The three models, served by the site itself |
 
 ## Sharing and privacy
 
 - A shared portrait is about 45 KB of numbers. The photo is never uploaded.
 - Anyone with the link can see the drawing. Links are random and are not listed anywhere.
-- Whoever shares a portrait can delete it, from the same browser they shared it with.
+- Whoever shares a portrait can delete it, from the same browser they shared it with. The link stops working at once.
 
 ## Best results
 

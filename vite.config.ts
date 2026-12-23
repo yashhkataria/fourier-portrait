@@ -1,7 +1,7 @@
 import { defaultClientConditions, defineConfig } from 'vite';
 import { localApi } from './server/dev.js';
 
-// These two headers let the drawing model use several CPU cores. vercel.json sets them in production.
+// These two headers let the drawing model use several CPU cores. public/_headers sets them in production.
 const headers = { 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Embedder-Policy': 'require-corp' };
 
 export default defineConfig({
